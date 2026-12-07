@@ -1,0 +1,31 @@
+Student name: Assylzhan
+Student ID: S23068328
+
+RUN_ID: CWFB-ASSYLZHAN-RUN01
+Git repository: NOT SET YET
+Final commit hash: c79bc4f6d9e6b88c766ec4276c6ea8ffc6ef91b8
+Endterm tag: NOT CREATED YET
+
+Host machine: Windows 11
+OS: Windows 11
+Linux environment: Ubuntu WSL2
+
+Docker version: Docker version 29.3.0, build 5927d80
+Docker Compose version: v2.39.4-desktop.1
+Python version: 3.12.3
+
+MinIO endpoint: http://localhost:9000
+S3 bucket: PENDING
+
+Test start time: PENDING
+Test end time: PENDING
+
+Integration test: PENDING
+Worker-recovery test: PENDING
+DB-node failure test: PENDING
+Load-test result: PENDING
+
+Known limitations:
+- Local deployment on Windows 11 with Ubuntu WSL2 and Docker.
+- All services run on one host.
+- Performance results are pending actual load testing.

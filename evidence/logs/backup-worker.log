@@ -1,0 +1,4 @@
+backup-worker-1-1  | 2026-12-07 15:06:13,333 INFO starting worker=worker-1 run=CWFB-ASSYLZHAN-RUN01
+backup-worker-1-1  | 2026-12-07 15:08:14,194 INFO backup verified file=a96c7b5e-762c-438f-9341-a3b4bc28e387 attempts=1
+backup-worker-1-1  | 2026-12-07 15:26:50,863 INFO backup verified file=fc9750df-9f57-4af5-b329-45dcec5a7d19 attempts=1
+backup-worker-1-1  | 2026-12-07 15:36:32,689 INFO backup verified file=3212832f-2048-4ec9-8a1a-6aa15c273edb attempts=1
