@@ -76,6 +76,10 @@ The first two problems were found in a code review and checked in a separate tes
 
 YugabyteDB splits tables into tablets. Each tablet has three copies and its **own** Raft leader, so there is no single leader for the whole database. A write needs a majority: two of three copies. `yb-admin` showed three masters in the ALIVE state and replication factor 3 (`b1-cluster.txt`).
 
+![YugabyteDB UI with three running nodes and replication factor 3](figures/cluster-3-nodes.png)
+
+*Figure 1. YugabyteDB UI before the experiments: three running nodes, replication factor 3, no under-replicated tablets.*
+
 The script `db_failure_demo.py` sent transfers of 0.10 from four clients, stopped the nodes, started them again and checked the money.
 
 | Measurement | One node down (`yb2`) | Two nodes down (`yb2`, `yb3`) |
@@ -183,3 +187,41 @@ The main next steps are to run the nodes on separate machines and to let the wor
 2. YugabyteDB Docker quick start: https://docs.yugabyte.com/stable/quick-start/docker/
 3. YugabyteDB, Read Committed isolation level: https://docs.yugabyte.com/latest/architecture/transactions/read-committed
 4. MinIO documentation: https://docs.min.io/
+
+## Appendix A. Run manifest
+
+Copy of `evidence/run_manifest.txt`.
+
+```text
+Student name / student ID: Assylzhan / S23068328
+RUN_ID: CWFB-ASSYLZHAN-RUN01
+Git repository: https://github.com/deatharima/campus-wallet-backup
+Final commit hash (tested and deployed code): b3fc97819f7bde0c165a33f98add957d67b0730c
+Note: final-release adds only documents and evidence to this commit
+Endterm tag: endterm (also endterm-pre-defense)
+Tags: release-candidate (tested commit), final-release (submission)
+
+Host machine: Windows 11, AMD Ryzen 5 3500U with Radeon Vega Mobile Gfx, 5.9 GB RAM
+Linux environment: WSL2 Ubuntu 24.04.4, 3.8 GB RAM, 8 logical CPUs
+Docker / Docker Compose version: 29.3.0 / v2.39.4-desktop.1
+Python (container): 3.12.16
+YugabyteDB: 2026.1.3.2-b1, 3 nodes, replication factor 3
+MinIO endpoint: http://localhost:9000
+S3 bucket name: campus-wallet-student-files
+
+Test start time: 2026-12-20 22:11 (UTC+05:00)
+Test end time: 2026-12-20 23:06 (UTC+05:00)
+
+Integration test result: 9 passed in 17.80 s (first run: 8 passed, 1 failed because of a backup backlog)
+Worker-recovery test result: PASSED, killed worker's job finished by the other worker, attempts=2
+DB-node failure test result: one node down 239/239 success; two nodes down 0 success while down; money check PASSED in both
+Load-test result summary (50 requests each): 1 client 1.17 req/s, 5 clients 2.74 req/s, 10 clients 2.87 req/s, 0 errors
+
+Known limitations: single host, less RAM than recommended, no shared transaction between database and MinIO, backup queue can fall behind
+
+Local deployment record:
+Docker Compose project name: campus-wallet-backup
+Deployment source: clean clone at tag release-candidate
+Deployment smoke-test results (health, transfer, restore): PASSED, 7 services running, HTTP 201, receipt BACKED_UP, restore identical (2026-12-20 23:19, UTC+05:00)
+Redeploy result (data survived the restart): PASSED, 53 accounts, 693 transfers, 1386 ledger entries, 709 files, total 8900.00 before and after
+```
