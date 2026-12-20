@@ -1,0 +1,220 @@
+22:47:05 EXPERIMENT: stop ['yb2', 'yb3']. Sender 951.10, receiver 148.90
+22:47:05 TABLET LEADERS before
+   accounts        yb1
+   transfers       yb2
+   ledger_entries  yb3
+   files           yb1
+22:47:29 STOPPING ['yb2', 'yb3']
+22:47:37 NODES ARE DOWN (7.4 s). Take a screenshot of http://localhost:15433
+22:47:47 TABLET LEADERS while down
+22:48:02    request: HTTP 503, 32.7 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:02    request: HTTP 503, 32.0 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:02    request: HTTP 503, 32.9 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:02    request: HTTP 503, 31.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:05    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:05    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:05    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:05    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:07    request: HTTP 503, 1.3 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:07    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:07    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:07    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:09    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:09    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:09    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:09    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+   accounts        no answer
+22:48:12    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:12    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:12    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:12    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:14    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:14    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:14    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:14    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:16    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:17    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:17    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:17    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:19    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:19    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:19    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:19    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:21    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:21    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:21    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:21    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:24    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:24    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:24    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:24    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:26    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:26    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:26    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:26    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:29    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:29    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:29    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:29    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:31    request: HTTP 503, 1.6 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:31    request: HTTP 503, 1.6 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:31    request: HTTP 503, 1.6 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:31    request: HTTP 503, 1.6 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:34    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:34    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:34    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:34    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:36    request: HTTP 503, 1.6 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:36    request: HTTP 503, 1.6 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:36    request: HTTP 503, 1.6 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:36    request: HTTP 503, 1.6 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+   transfers       no answer
+22:48:39    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:39    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:39    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:39    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:41    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:41    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:41    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:41    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:43    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:43    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:43    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:43    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:46    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:46    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:46    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:46    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:48    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:48    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:48    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:48    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:51    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:51    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:51    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:51    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:53    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:53    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:53    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:53    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:57    request: HTTP 503, 3.2 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:57    request: HTTP 503, 3.2 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:57    request: HTTP 503, 3.2 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:48:57    request: HTTP 503, 3.2 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:00    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:00    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:00    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:00    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+   ledger_entries  no answer
+22:49:02    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:02    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:02    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:02    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:05    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:05    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:05    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:05    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:07    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:07    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:07    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:07    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:09    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:09    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:09    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:09    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:12    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:12    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:12    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:12    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:14    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:14    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:14    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:14    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:17    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:17    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:17    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:17    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:19    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:19    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:19    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:19    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:22    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:22    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:22    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:22    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:24    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:24    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:24    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:24    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:26    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:26    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:26    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:26    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+   files           no answer
+22:49:27 STARTING ['yb2', 'yb3']
+22:49:29    request: HTTP 503, 2.0 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:29    request: HTTP 503, 2.0 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:30    request: HTTP 503, 2.1 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:30    request: HTTP 503, 2.1 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:33    request: HTTP 503, 2.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:33    request: HTTP 503, 2.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:33    request: HTTP 503, 2.3 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:33    request: HTTP 503, 2.3 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:36    request: HTTP 503, 2.0 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:36    request: HTTP 503, 2.0 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:36    request: HTTP 503, 2.0 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:36    request: HTTP 503, 2.1 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:38    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:38    request: HTTP 503, 1.6 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:38    request: HTTP 503, 1.6 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:38    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:40    request: HTTP 503, 1.0 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:41    request: HTTP 503, 1.1 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:41    request: HTTP 503, 1.1 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:41    request: HTTP 503, 1.1 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:43    request: HTTP 503, 1.1 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:43    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:43    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:43    request: HTTP 503, 1.6 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:46    request: HTTP 503, 2.0 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:46    request: HTTP 503, 1.7 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:46    request: HTTP 503, 1.8 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:46    request: HTTP 503, 1.8 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:48    request: HTTP 503, 1.2 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:48    request: HTTP 503, 1.2 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:48    request: HTTP 503, 1.2 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:48    request: HTTP 503, 1.1 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:50    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:51    request: HTTP 503, 1.6 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:51    request: HTTP 503, 1.6 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:51    request: HTTP 503, 1.8 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:53    request: HTTP 503, 1.7 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:53    request: HTTP 503, 1.7 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:53    request: HTTP 503, 1.9 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:53    request: HTTP 503, 1.6 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:55    request: HTTP 503, 1.5 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:56    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:56    request: HTTP 503, 1.3 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:49:56    request: HTTP 503, 1.4 s {"detail":"Transfer not confirmed (OperationalError); retry with the same key"}
+22:50:06    request: HTTP 201, 9.3 s 
+22:50:06    request: HTTP 201, 9.4 s 
+22:50:07    request: HTTP 201, 9.9 s 
+22:50:10    request: HTTP 201, 12.9 s 
+22:50:10    request: HTTP 201, 3.3 s 
+22:50:10    request: HTTP 201, 3.3 s 
+22:50:11    request: HTTP 201, 3.2 s 
+22:50:30 TABLET LEADERS after recovery
+   accounts        yb2
+   transfers       yb3
+   ledger_entries  yb2
+   files           yb1
+
+=== RESULT
+requests: 269, success: 85, failed: 184
+median latency before failure: 921 ms
+while nodes were down: success 0, failed 136
+longest time without a successful transfer: 156.1 s
+first success after the start command: 39.1 s
+failed requests repeated with the same key: 184 (posted now: 182, had been posted before: 2, still failing: 0)
+sender 951.10 -> 924.20, receiver 148.90 -> 175.80, expected move 26.90
+MONEY CHECK: PASSED

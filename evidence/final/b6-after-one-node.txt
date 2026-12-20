@@ -1,0 +1,12 @@
+Sun Dec 20 22:45:43 +05 2026
+ host | node_type | zone  
+------+-----------+-------
+ yb1  | primary   | rack1
+ yb2  | primary   | rack1
+ yb3  | primary   | rack1
+(3 rows)
+
+Master UUID                      	RPC Host/Port        	State    	Role 	Broadcast Host/Port 
+8bccc40e892849a29120772533072a45 	yb1:7100             	ALIVE    	LEADER 	yb1:7100            
+383522b2e0de4d0b84c1ce8a85e28e4b 	yb2:7100             	ALIVE    	FOLLOWER 	yb2:7100            
+c1452de1472341718f5d87ce88c8ee86 	yb3:7100             	ALIVE    	FOLLOWER 	yb3:7100            

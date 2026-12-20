@@ -1,0 +1,9 @@
+Sun Dec 20 22:59:44 +05 2026
+Docker RAM 3.8 GiB, 8 CPUs, 3 DB nodes, 2 workers
+Alice-CWFB-ASSYLZHAN-RUN01 924.20
+Bob-CWFB-ASSYLZHAN-RUN01 175.80
+{'requests': 50, 'concurrency': 1, 'seconds': 42.73, 'requests_per_second': 1.17, 'median_ms': 767.99, 'p95_ms': 1241.34, 'errors': 0}
+{'requests': 50, 'concurrency': 5, 'seconds': 18.26, 'requests_per_second': 2.74, 'median_ms': 1505.64, 'p95_ms': 3498.53, 'errors': 0}
+{'requests': 50, 'concurrency': 10, 'seconds': 17.41, 'requests_per_second': 2.87, 'median_ms': 2986.68, 'p95_ms': 6607.86, 'errors': 0}
+Alice-CWFB-ASSYLZHAN-RUN01 774.20
+Bob-CWFB-ASSYLZHAN-RUN01 325.80

@@ -1,0 +1,19 @@
+Sun Dec 20 23:02:41 +05 2026
+=== TOTAL BALANCE
+        run_id        | total_balance 
+----------------------+---------------
+ CWFB-ASSYLZHAN-RUN01 |       7640.00
+(1 row)
+
+=== BROKEN TRANSFERS (must be 0 rows)
+ transfer_id | entries 
+-------------+---------
+(0 rows)
+
+=== OPENING BALANCE FROM LEDGER (must be Alice 1000, Bob 100)
+         owner_name         | balance | opening 
+----------------------------+---------+---------
+ Alice-CWFB-ASSYLZHAN-RUN01 |  774.20 | 1000.00
+ Bob-CWFB-ASSYLZHAN-RUN01   |  325.80 |  100.00
+(2 rows)
+

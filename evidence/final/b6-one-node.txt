@@ -1,0 +1,45 @@
+22:41:39 EXPERIMENT: stop ['yb2']. Sender 975.00, receiver 125.00
+22:41:39 TABLET LEADERS before
+   accounts        yb1
+   transfers       yb2
+   ledger_entries  yb2
+   files           yb1
+22:41:58    request: HTTP 201, 3.0 s 
+22:42:04 STOPPING ['yb2']
+22:42:06    request: HTTP 201, 3.1 s 
+22:42:13    request: HTTP 201, 9.0 s 
+22:42:14    request: HTTP 201, 7.3 s 
+22:42:14    request: HTTP 201, 9.2 s 
+22:42:14    request: HTTP 201, 7.0 s 
+22:42:15 NODES ARE DOWN (11.3 s). Take a screenshot of http://localhost:15433
+22:42:25 TABLET LEADERS while down
+   accounts        yb1
+   transfers       yb1
+   ledger_entries  yb3
+   files           yb1
+22:43:30 STARTING ['yb2']
+22:43:46    request: HTTP 201, 6.3 s 
+22:43:52    request: HTTP 201, 10.5 s 
+22:43:53    request: HTTP 201, 11.2 s 
+22:43:54    request: HTTP 201, 11.4 s 
+22:43:55    request: HTTP 201, 7.5 s 
+22:43:56    request: HTTP 201, 3.1 s 
+22:44:11    request: HTTP 201, 4.7 s 
+22:44:13    request: HTTP 201, 5.8 s 
+22:44:14    request: HTTP 201, 5.5 s 
+22:44:15    request: HTTP 201, 6.7 s 
+22:44:16    request: HTTP 201, 3.1 s 
+22:44:34 TABLET LEADERS after recovery
+   accounts        yb1
+   transfers       yb2
+   ledger_entries  yb3
+   files           yb1
+
+=== RESULT
+requests: 239, success: 239, failed: 0
+median latency before failure: 1780 ms
+while nodes were down: success 126, failed 0
+longest time without a successful transfer: 7.1 s
+failed requests repeated with the same key: 0 (posted now: 0, had been posted before: 0, still failing: 0)
+sender 975.00 -> 951.10, receiver 125.00 -> 148.90, expected move 23.90
+MONEY CHECK: PASSED

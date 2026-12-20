@@ -1,0 +1,64 @@
+Sun Dec 20 23:04:30 +05 2026
+=== QUEUE NOW
+ receipts_waiting 
+------------------
+                0
+(1 row)
+
+  status  | count | max_attempts 
+----------+-------+--------------
+ VERIFIED |   700 |            2
+(1 row)
+
+=== THE FILE FROM THE FAILED TEST
+ transfer_at | receipt_at | backup_at |  status  | attempts | last_error 
+-------------+------------+-----------+----------+----------+------------
+ 17:57:47    | 17:57:48   | 17:58:48  | VERIFIED |        1 | 
+(1 row)
+
+=== DELAY BY MINUTE
+ minute_utc | files |    max_delay    
+------------+-------+-----------------
+ 17:41:00   |    24 | 00:04:11.314886
+ 17:42:00   |    87 | 00:10:30.022276
+ 17:43:00   |    82 | 00:10:37.164855
+ 17:44:00   |    46 | 00:10:27.591985
+ 17:47:00   |    44 | 00:08:13.068876
+ 17:50:00   |    63 | 00:05:49.10839
+ 17:51:00   |    66 | 00:05:35.93983
+ 17:52:00   |    75 | 00:05:38.704878
+ 17:53:00   |    21 | 00:05:31.135268
+ 17:57:00   |     6 | 00:01:08.309526
+ 17:58:00   |     1 | 00:00:14.584075
+ 17:59:00   |    16 | 00:00:31.947235
+ 18:00:00   |    34 | 00:00:34.050843
+ 18:01:00   |    84 | 00:01:27.61645
+ 18:02:00   |    16 | 00:01:10.29525
+(15 rows)
+
+=== ERRORS
+ error | count 
+-------+-------
+(0 rows)
+
+=== WORKER LOG PROBLEMS
+backup-worker-1-1  | 2026-12-20 17:49:25,561 ERROR worker loop error: connection failed: connection to server at "172.19.0.2", port 5433 failed: Connection refused
+backup-worker-1-1  | psycopg.OperationalError: connection failed: connection to server at "172.19.0.2", port 5433 failed: Connection refused
+backup-worker-1-1  | 2026-12-20 17:49:28,769 ERROR worker loop error: connection failed: connection to server at "172.19.0.2", port 5433 failed: Connection refused
+backup-worker-1-1  | psycopg.OperationalError: connection failed: connection to server at "172.19.0.2", port 5433 failed: Connection refused
+backup-worker-1-1  | 2026-12-20 17:49:32,572 ERROR worker loop error: connection failed: connection to server at "172.19.0.2", port 5433 failed: Connection refused
+backup-worker-1-1  | psycopg.OperationalError: connection failed: connection to server at "172.19.0.2", port 5433 failed: Connection refused
+backup-worker-1-1  | 2026-12-20 17:49:35,678 ERROR worker loop error: connection failed: connection to server at "172.19.0.2", port 5433 failed: Connection refused
+backup-worker-1-1  | psycopg.OperationalError: connection failed: connection to server at "172.19.0.2", port 5433 failed: Connection refused
+backup-worker-1-1  | 2026-12-20 17:49:38,747 ERROR worker loop error: connection failed: connection to server at "172.19.0.4", port 5433 failed: Connection refused
+backup-worker-1-1  | psycopg.OperationalError: connection failed: connection to server at "172.19.0.4", port 5433 failed: Connection refused
+backup-worker-1-1  | 2026-12-20 17:49:41,761 ERROR worker loop error: connection failed: connection to server at "172.19.0.5", port 5433 failed: Connection refused
+backup-worker-1-1  | psycopg.OperationalError: connection failed: connection to server at "172.19.0.5", port 5433 failed: Connection refused
+backup-worker-1-1  | 2026-12-20 17:49:45,259 ERROR worker loop error: connection failed: connection to server at "172.19.0.5", port 5433 failed: Connection refused
+backup-worker-1-1  | psycopg.OperationalError: connection failed: connection to server at "172.19.0.5", port 5433 failed: Connection refused
+backup-worker-1-1  | 2026-12-20 17:49:48,297 ERROR worker loop error: connection failed: connection to server at "172.19.0.5", port 5433 failed: Connection refused
+backup-worker-1-1  | psycopg.OperationalError: connection failed: connection to server at "172.19.0.5", port 5433 failed: Connection refused
+backup-worker-1-1  | 2026-12-20 17:49:51,429 ERROR worker loop error: connection failed: connection to server at "172.19.0.5", port 5433 failed: Connection refused
+backup-worker-1-1  | psycopg.OperationalError: connection failed: connection to server at "172.19.0.5", port 5433 failed: Connection refused
+backup-worker-1-1  | 2026-12-20 17:49:54,464 ERROR worker loop error: connection failed: connection to server at "172.19.0.5", port 5433 failed: Connection refused
+backup-worker-1-1  | psycopg.OperationalError: connection failed: connection to server at "172.19.0.5", port 5433 failed: Connection refused

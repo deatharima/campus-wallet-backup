@@ -1,0 +1,39 @@
+.......F.                                                                [100%]
+=================================== FAILURES ===================================
+__________________________ test_receipt_is_backed_up ___________________________
+
+wallet = ('f75f0ec0-d528-4fd4-858e-70fa8b5b1edf', 'db1326b6-d5be-423c-bba3-15d33a438aab')
+
+    def test_receipt_is_backed_up(wallet):
+        sender, receiver = wallet
+        result = transfer(sender, receiver, 3).json()
+        file_id = result["receipt"]["file_id"]
+>       details = wait_file(file_id, {"BACKED_UP"})
+
+tests/test_integration.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+file_id = '6744d6ba-9d9c-4ced-8327-aa70f93990a2', wanted = {'BACKED_UP'}
+seconds = 45
+
+    def wait_file(file_id, wanted, seconds=45):
+        deadline = time.time() + seconds
+        while time.time() < deadline:
+            response = client.get(f"/files/{file_id}")
+            if response.status_code == 200 and response.json()["file"]["status"] in wanted:
+                return response.json()
+            time.sleep(1)
+>       pytest.fail(f"File {file_id} did not reach {wanted}")
+E       Failed: File 6744d6ba-9d9c-4ced-8327-aa70f93990a2 did not reach {'BACKED_UP'}
+
+tests/test_integration.py:39: Failed
+=============================== warnings summary ===============================
+tests/test_integration.py::test_upload_backup_loss_and_restore
+tests/test_integration.py::test_upload_backup_loss_and_restore
+  /usr/local/lib/python3.12/site-packages/botocore/auth.py:422: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    datetime_now = datetime.datetime.utcnow()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_integration.py::test_receipt_is_backed_up - Failed: File 67...
+1 failed, 8 passed, 2 warnings in 79.14s (0:01:19)
