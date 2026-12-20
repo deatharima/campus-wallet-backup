@@ -114,6 +114,9 @@ def process_job(job):
         fail_job(job["job_id"], f"{type(exc).__name__}: {exc}")
  
 def run():
+    # A delay longer than the lease would let workers steal the job from each other forever.
+    if settings.worker_delay_seconds >= settings.lease_seconds:
+        raise SystemExit("WORKER_DELAY_SECONDS must be smaller than LEASE_SECONDS")
     init_db()
     log.info("starting worker=%s run=%s", settings.worker_id, settings.run_id)
     while True:
