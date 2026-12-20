@@ -1,11 +1,12 @@
 import io
 import json
+import time
 import uuid
 from contextlib import asynccontextmanager
 from decimal import Decimal
  
 import psycopg
-from fastapi import FastAPI, File, Header, HTTPException, UploadFile
+from fastapi import FastAPI, File, Header, HTTPException, Response, UploadFile
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
  
@@ -102,69 +103,94 @@ def list_accounts():
         return [{"account_id": str(r["account_id"]), "owner_name": r["owner_name"],
                  "balance": money(r["balance"])} for r in cur.fetchall()]
  
+def find_existing_transfer(cur, idempotency_key, body):
+    """Return the transfer already stored under this key, or None."""
+    cur.execute("SELECT * FROM transfers WHERE run_id=%s AND idempotency_key=%s",
+                (settings.run_id, idempotency_key))
+    existing = cur.fetchone()
+    if existing and (existing["from_account"], existing["to_account"], existing["amount"]) != (
+            body.from_account, body.to_account, body.amount):
+        raise HTTPException(422, "Idempotency-Key was already used for a different transfer")
+    return existing
+
+def post_transfer(body, idempotency_key):
+    """One database transaction. Returns (transfer_id, created)."""
+    with connect() as conn, conn.cursor() as cur:
+        # Without a Raft majority a write would hang; fail honestly instead.
+        cur.execute("SET LOCAL statement_timeout = '15s'")
+        existing = find_existing_transfer(cur, idempotency_key, body)
+        if existing:
+            return existing["transfer_id"], False
+
+        cur.execute("SELECT * FROM accounts WHERE account_id IN (%s,%s) AND run_id=%s "
+                    "ORDER BY account_id FOR UPDATE",
+                    (body.from_account, body.to_account, settings.run_id))
+        accounts = {r["account_id"]: r for r in cur.fetchall()}
+        if len(accounts) != 2:
+            raise HTTPException(404, "Sender or receiver account not found")
+
+        # A parallel request with the same key may have committed while we waited for the locks.
+        existing = find_existing_transfer(cur, idempotency_key, body)
+        if existing:
+            return existing["transfer_id"], False
+        if accounts[body.from_account]["balance"] < body.amount:
+            raise HTTPException(409, "Insufficient balance")
+
+        transfer_id = uuid.uuid4()
+        cur.execute("UPDATE accounts SET balance=balance-%s WHERE account_id=%s",
+                    (body.amount, body.from_account))
+        cur.execute("UPDATE accounts SET balance=balance+%s WHERE account_id=%s",
+                    (body.amount, body.to_account))
+        cur.execute(
+            "INSERT INTO transfers(transfer_id,run_id,idempotency_key,"
+            "from_account,to_account,amount,status) "
+            "VALUES (%s,%s,%s,%s,%s,%s,'RECEIPT_PENDING')",
+            (transfer_id, settings.run_id, idempotency_key, body.from_account,
+             body.to_account, body.amount),
+        )
+        for account_id, direction in [(body.from_account, "DEBIT"), (body.to_account, "CREDIT")]:
+            cur.execute("INSERT INTO ledger_entries(entry_id,transfer_id,"
+                        "account_id,direction,amount) "
+                        "VALUES (%s,%s,%s,%s,%s)",
+                        (uuid.uuid4(), transfer_id, account_id, direction, body.amount))
+        cur.execute(
+            "INSERT INTO files(file_id,run_id,owner_name,original_name,"
+            "file_kind,transfer_id,status) "
+            "VALUES (%s,%s,%s,%s,'RECEIPT',%s,'PENDING')",
+            (uuid.uuid4(), settings.run_id, "wallet-service",
+             f"receipt-{transfer_id}.json", transfer_id),
+        )
+        conn.commit()
+        return transfer_id, True
+
+MAX_ATTEMPTS = 5
+
 @app.post("/transfers", status_code=201)
-def transfer(body: TransferIn, idempotency_key: str = Header(alias="Idempotency-Key"),
+def transfer(body: TransferIn, response: Response,
+             idempotency_key: str = Header(alias="Idempotency-Key"),
              x_admin_token: str | None = Header(default=None)):
     require_admin(x_admin_token)
     if body.from_account == body.to_account:
         raise HTTPException(422, "Sender and receiver must be different")
     if not 3 <= len(idempotency_key) <= 100:
         raise HTTPException(422, "Idempotency-Key must contain 3-100 characters")
- 
-    with connect() as conn, conn.cursor() as cur:
-        cur.execute("SELECT * FROM transfers WHERE run_id=%s AND idempotency_key=%s",
-                    (settings.run_id, idempotency_key))
-        existing = cur.fetchone()
-        if existing:
-            cur.execute("SELECT * FROM files WHERE transfer_id=%s", (existing["transfer_id"],))
-            return public_transfer(existing, cur.fetchone())
- 
-        cur.execute("SELECT * FROM accounts WHERE account_id IN (%s,%s) AND run_id=%s "
-                    "ORDER BY account_id FOR UPDATE",
-                    (body.from_account, body.to_account, settings.run_id))
-        rows = cur.fetchall()
-        if len(rows) != 2:
-            raise HTTPException(404, "Sender or receiver account not found")
-        accounts = {r["account_id"]: r for r in rows}
-        sender = accounts[body.from_account]
-        if sender["balance"] < body.amount:
-            raise HTTPException(409, "Insufficient balance")
- 
-        transfer_id, file_id = uuid.uuid4(), uuid.uuid4()
+
+    # Retrying is safe: the idempotency key stops a second transfer even if the
+    # connection was lost after the commit.
+    for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
-            cur.execute("UPDATE accounts SET balance=balance-%s WHERE account_id=%s",
-                        (body.amount, body.from_account))
-            cur.execute("UPDATE accounts SET balance=balance+%s WHERE account_id=%s",
-                        (body.amount, body.to_account))
-            cur.execute(
-                "INSERT INTO transfers(transfer_id,run_id,idempotency_key,"
-                "from_account,to_account,amount,status) "
-                "VALUES (%s,%s,%s,%s,%s,%s,'RECEIPT_PENDING')",
-                (transfer_id, settings.run_id, idempotency_key, body.from_account,
-                 body.to_account, body.amount),
-            )
-            for account_id, direction in [(body.from_account, "DEBIT"), (body.to_account, "CREDIT")]:
-                cur.execute("INSERT INTO ledger_entries(entry_id,transfer_id,"
-                            "account_id,direction,amount) "
-                            "VALUES (%s,%s,%s,%s,%s)",
-                            (uuid.uuid4(), transfer_id, account_id, direction, body.amount))
-            cur.execute(
-                "INSERT INTO files(file_id,run_id,owner_name,original_name,"
-                "file_kind,transfer_id,status) "
-                "VALUES (%s,%s,%s,%s,'RECEIPT',%s,'PENDING')",
-                (file_id, settings.run_id, "wallet-service",
-                 f"receipt-{transfer_id}.json", transfer_id),
-            )
-            conn.commit()
-        except psycopg.errors.UniqueViolation:
-            conn.rollback()
-            cur.execute("SELECT * FROM transfers WHERE run_id=%s AND idempotency_key=%s",
-                        (settings.run_id, idempotency_key))
-            existing = cur.fetchone()
-            cur.execute("SELECT * FROM files WHERE transfer_id=%s", (existing["transfer_id"],))
-            return public_transfer(existing, cur.fetchone())
-        return get_transfer_with_receipt(transfer_id)
- 
+            transfer_id, created = post_transfer(body, idempotency_key)
+            if not created:
+                response.status_code = 200
+            return get_transfer_with_receipt(transfer_id)
+        except psycopg.errors.QueryCanceled:
+            raise HTTPException(503, "Database did not answer in time; retry with the same key")
+        except (psycopg.OperationalError, psycopg.errors.UniqueViolation) as exc:
+            if attempt == MAX_ATTEMPTS:
+                raise HTTPException(503, f"Transfer not confirmed ({type(exc).__name__}); "
+                                         "retry with the same key")
+            time.sleep(0.1 * attempt)
+
 @app.get("/transfers/{transfer_id}")
 def read_transfer(transfer_id: uuid.UUID):
     return get_transfer_with_receipt(transfer_id)

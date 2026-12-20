@@ -2,6 +2,7 @@ import hashlib
 import os
 import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
  
 import boto3
 import httpx
@@ -54,6 +55,33 @@ def test_wallet_transfer_and_idempotency(wallet):
     assert first.status_code == 201 and second.status_code == 200
     assert first.json()["transfer_id"] == second.json()["transfer_id"]
  
+def balance(account_id):
+    return next(a["balance"] for a in client.get("/accounts").json()
+                if a["account_id"] == account_id)
+
+def test_same_key_with_different_amount_is_rejected(wallet):
+    sender, receiver = wallet
+    key = f"test-{uuid.uuid4()}"
+    assert transfer(sender, receiver, 2, key).status_code == 201
+    assert transfer(sender, receiver, 3, key).status_code == 422
+
+def test_last_balance_race():
+    poor, first, second = account("race", 100), account("r1", 0), account("r2", 0)
+    with ThreadPoolExecutor(2) as pool:
+        codes = list(pool.map(lambda to: transfer(poor, to, 80).status_code, [first, second]))
+    assert sorted(codes) == [201, 409]
+    assert balance(poor) == "20.00"
+    assert sorted([balance(first), balance(second)]) == ["0.00", "80.00"]
+
+def test_parallel_retries_with_same_key_post_once():
+    sender, receiver = account("retry", 100), account("retry-to", 0)
+    key = f"test-{uuid.uuid4()}"
+    with ThreadPoolExecutor(5) as pool:
+        replies = list(pool.map(lambda _: transfer(sender, receiver, 100, key), range(5)))
+    assert sorted(r.status_code for r in replies) == [200, 200, 200, 200, 201]
+    assert len({r.json()["transfer_id"] for r in replies}) == 1
+    assert (balance(sender), balance(receiver)) == ("0.00", "100.00")
+
 def test_two_ledger_entries(wallet):
     sender, receiver = wallet
     result = transfer(sender, receiver, 5).json()

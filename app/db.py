@@ -4,7 +4,8 @@ from psycopg.rows import dict_row
 from .config import settings
  
 def connect():
-    return psycopg.connect(settings.database_url, row_factory=dict_row)
+    return psycopg.connect(settings.database_url, row_factory=dict_row,
+                           connect_timeout=5)
  
 def init_db():
     schema = Path(__file__).with_name("schema.sql").read_text()
