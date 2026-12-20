@@ -1,9 +1,10 @@
 Student name / student ID: Assylzhan / S23068328
 RUN_ID: CWFB-ASSYLZHAN-RUN01
 Git repository: https://github.com/deatharima/campus-wallet-backup
-Final commit hash: [FILL]
+Final commit hash (tested and deployed code): b3fc97819f7bde0c165a33f98add957d67b0730c
+Note: final-release adds only documents and evidence to this commit
 Endterm tag: endterm (also endterm-pre-defense)
-Final tag: final-release
+Tags: release-candidate (tested commit), final-release (submission)
 
 Host machine: Windows 11, AMD Ryzen 5 3500U with Radeon Vega Mobile Gfx, 5.9 GB RAM
 Linux environment: WSL2 Ubuntu 24.04.4, 3.8 GB RAM, 8 logical CPUs
@@ -25,5 +26,6 @@ Known limitations: single host, less RAM than recommended, no shared transaction
 
 Local deployment record:
 Docker Compose project name: campus-wallet-backup
-Deployment smoke-test results (health, transfer, restore): [FILL after B8]
-Redeploy result (data survived the restart): [FILL after B8]
+Deployment source: clean clone at tag release-candidate
+Deployment smoke-test results (health, transfer, restore): PASSED, 7 services running, HTTP 201, receipt BACKED_UP, restore identical (2026-12-20 23:19, UTC+05:00)
+Redeploy result (data survived the restart): PASSED, 53 accounts, 693 transfers, 1386 ledger entries, 709 files, total 8900.00 before and after

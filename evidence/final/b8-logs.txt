@@ -1,0 +1,37 @@
+backup-worker-2-1  |   File "/service/app/db.py", line 7, in connect
+backup-worker-2-1  |     return psycopg.connect(settings.database_url, row_factory=dict_row,
+backup-worker-2-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backup-worker-2-1  |   File "/usr/local/lib/python3.12/site-packages/psycopg/connection.py", line 125, in connect
+backup-worker-2-1  |     raise type(last_ex)("\n".join(lines)).with_traceback(None)
+backup-worker-2-1  | psycopg.OperationalError: connection failed: connection to server at "172.19.0.4", port 5433 failed: Connection refused
+backup-worker-2-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-2-1  | Multiple connection attempts failed. All failures were:
+backup-worker-2-1  | - host: 'yb1', port: '5433', hostaddr: '172.19.0.5': connection failed: connection to server at "172.19.0.5", port 5433 failed: Connection refused
+backup-worker-2-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-2-1  | - host: 'yb2', port: '5433', hostaddr: '172.19.0.3': connection failed: connection to server at "172.19.0.3", port 5433 failed: Connection refused
+backup-worker-2-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-2-1  | - host: 'yb3', port: '5433', hostaddr: '172.19.0.4': connection failed: connection to server at "172.19.0.4", port 5433 failed: Connection refused
+backup-worker-2-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-2-1  | 2026-12-20 18:21:48,397 INFO starting worker=worker-2 run=CWFB-ASSYLZHAN-RUN01
+api-1              | INFO:     Started server process [1]
+api-1              | INFO:     Waiting for application startup.
+api-1              | INFO:     Application startup complete.
+api-1              | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1              | INFO:     172.19.0.1:45956 - "GET /health HTTP/1.1" 200 OK
+backup-worker-1-1  |   File "/service/app/db.py", line 7, in connect
+backup-worker-1-1  |     return psycopg.connect(settings.database_url, row_factory=dict_row,
+backup-worker-1-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backup-worker-1-1  |   File "/usr/local/lib/python3.12/site-packages/psycopg/connection.py", line 125, in connect
+backup-worker-1-1  |     raise type(last_ex)("\n".join(lines)).with_traceback(None)
+backup-worker-1-1  | psycopg.OperationalError: connection failed: connection to server at "172.19.0.4", port 5433 failed: Connection refused
+backup-worker-1-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-1-1  | Multiple connection attempts failed. All failures were:
+backup-worker-1-1  | - host: 'yb1', port: '5433', hostaddr: '172.19.0.5': connection failed: connection to server at "172.19.0.5", port 5433 failed: Connection refused
+backup-worker-1-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-1-1  | - host: 'yb2', port: '5433', hostaddr: '172.19.0.3': connection failed: connection to server at "172.19.0.3", port 5433 failed: Connection refused
+backup-worker-1-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-1-1  | - host: 'yb3', port: '5433', hostaddr: '172.19.0.4': connection failed: connection to server at "172.19.0.4", port 5433 failed: Connection refused
+backup-worker-1-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-1-1  | 2026-12-20 18:21:48,603 INFO starting worker=worker-1 run=CWFB-ASSYLZHAN-RUN01
+api-1              | INFO:     127.0.0.1:56636 - "GET /health HTTP/1.1" 200 OK
+api-1              | INFO:     172.19.0.1:46796 - "GET /accounts HTTP/1.1" 200 OK

@@ -4,7 +4,7 @@
 **Course:** CSS4004
 **RUN_ID:** CWFB-ASSYLZHAN-RUN01
 **Repository:** https://github.com/deatharima/campus-wallet-backup
-**Release tag:** `final-release` | **Tested commit:** [FILL: commit hash]
+**Release tag:** `final-release` | **Tested commit:** `b3fc978` (tag `release-candidate`)
 
 ## 1. Problem and goal
 
@@ -133,7 +133,22 @@ From 5 to 10 clients the speed almost did not grow, but latency doubled. All tra
 
 ## 8. Local deployment
 
-[FILL after B8: clean checkout, seven services running, smoke test, redeploy result]
+The system was deployed from a clean clone of the GitHub repository at tag `release-candidate`, not from the working folder. One command starts everything: `docker compose --profile cluster up -d --build`. The real `.env` was copied by hand because it is not in Git. The named volumes from the earlier runs were reused.
+
+The smoke test on this deployment passed: seven services running, `/health` returned `ok` and the RUN_ID, a new transfer returned 201, its receipt reached `BACKED_UP`, and a deleted file was restored with identical bytes.
+
+Then all containers and the network were removed with `docker compose down` and created again. The data stayed the same:
+
+| | Before redeploy | After redeploy |
+|---|---|---|
+| Accounts / transfers | 53 / 693 | 53 / 693 |
+| Ledger entries / files | 1386 / 709 | 1386 / 709 |
+| Sender / receiver balance | 749.20 / 350.80 | 749.20 / 350.80 |
+| Total balance | 8900.00 | 8900.00 |
+
+The data survives because it is stored in four named volumes: `yb1-data`, `yb2-data`, `yb3-data` and `minio-data`. A volume is not a backup: `docker compose down -v` or loss of the laptop would delete it. Evidence: `b8-deployment.txt`, `b8-logs.txt`.
+
+The tag `final-release` adds only documents and evidence to the tested commit. Application code, Compose file, tests and scripts are the same.
 
 ## 9. Limitations
 

@@ -1,0 +1,56 @@
+--- DATA before clean deployment 23:15:31
+Alice-CWFB-ASSYLZHAN-RUN01 774.20
+Bob-CWFB-ASSYLZHAN-RUN01 325.80
+ accounts | transfers | ledger | files |  total  
+----------+-----------+--------+-------+---------
+       53 |       692 |   1384 |   707 | 8900.00
+(1 row)
+
+--- DATA after clean deployment 23:19:44
+Alice-CWFB-ASSYLZHAN-RUN01 774.20
+Bob-CWFB-ASSYLZHAN-RUN01 325.80
+ accounts | transfers | ledger | files |  total  
+----------+-----------+--------+-------+---------
+       53 |       692 |   1384 |   707 | 8900.00
+(1 row)
+
+--- SMOKE TEST Sun Dec 20 23:19:48 +05 2026
+release-candidate
+b3fc97819f7bde0c165a33f98add957d67b0730c
+services running: 7
+{"status":"ok","run_id":"CWFB-ASSYLZHAN-RUN01"}
+{"transfer_id":"4ddea055-0ed2-45c9-b7a8-cd84281701fb","run_id":"CWFB-ASSYLZHAN-RUN01","idempotency_key":"smoke-1797790788","from_account":"c8f29b39-cfff-40a1-aa0c-0493e6290a63","to_account":"5ff15771-ecb5-4850-80f4-00324fe62e56","amount":"25.00","status":"RECEIPT_PENDING","receipt":{"file_id":"0feb7bcd-8dd2-4dbd-a756-e6d5f92ebeb0","run_id":"CWFB-ASSYLZHAN-RUN01","owner_name":"wallet-service","original_name":"receipt-4ddea055-0ed2-45c9-b7a8-cd84281701fb.json","file_kind":"RECEIPT","transfer_id":"4ddea055-0ed2-45c9-b7a8-cd84281701fb","sha256":null,"size_bytes":null,"status":"PENDING"}}
+HTTP 201
+receipt:
+{"file":{"file_id":"0feb7bcd-8dd2-4dbd-a756-e6d5f92ebeb0","run_id":"CWFB-ASSYLZHAN-RUN01","owner_name":"wallet-service","original_name":"receipt-4ddea055-0ed2-45c9-b7a8-cd84281701fb.json","file_kind":"RECEIPT","transfer_id":"4ddea055-0ed2-45c9-b7a8-cd84281701fb","sha256":"7c0a253001b3a899c8957767323eb50287a451a910bef72c8e9ab8bcc9eb473d","size_bytes":499,"status":"BACKED_UP"},"backup_job":{"status":"VERIFIED","worker_id":"worker-2","attempts":1,"last_error":null}}
+Deleted original object for the recovery exercise: originals/CWFB-ASSYLZHAN-RUN01/f784380b-bca6-4bcd-ad12-94802d5607b1/smoke.txt
+{"file_id":"f784380b-bca6-4bcd-ad12-94802d5607b1","status":"RESTORED","restored_key":"restored/CWFB-ASSYLZHAN-RUN01/f784380b-bca6-4bcd-ad12-94802d5607b1/smoke.txt","sha256":"4d25f418d20a9c443920f3519b2cdcd6d623a9574fcee41fbaa5fc5ff85886f4"}
+RESTORE IDENTICAL
+--- DATA before redeploy 23:20:36
+Alice-CWFB-ASSYLZHAN-RUN01 749.20
+Bob-CWFB-ASSYLZHAN-RUN01 350.80
+ accounts | transfers | ledger | files |  total  
+----------+-----------+--------+-------+---------
+       53 |       693 |   1386 |   709 | 8900.00
+(1 row)
+
+local     campus-wallet-backup_minio-data
+local     campus-wallet-backup_yb1-data
+local     campus-wallet-backup_yb2-data
+local     campus-wallet-backup_yb3-data
+--- DATA after redeploy 23:22:18
+Alice-CWFB-ASSYLZHAN-RUN01 749.20
+Bob-CWFB-ASSYLZHAN-RUN01 350.80
+ accounts | transfers | ledger | files |  total  
+----------+-----------+--------+-------+---------
+       53 |       693 |   1386 |   709 | 8900.00
+(1 row)
+
+SERVICE           STATUS
+api               Up About a minute (healthy)
+backup-worker-1   Up 43 seconds
+backup-worker-2   Up 43 seconds
+minio             Up About a minute
+yb1               Up About a minute
+yb2               Up About a minute
+yb3               Up About a minute
