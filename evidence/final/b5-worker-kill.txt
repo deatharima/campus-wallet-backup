@@ -1,0 +1,68 @@
+=== kill experiment, file 305ab5e7-e6e5-47fe-b4d9-5282be395265
+--- 22:32:01 job claimed by worker-1
+ status  | worker_id | attempts | lease_until |  db_now  
+---------+-----------+----------+-------------+----------
+ RUNNING | worker-1  |        1 | 17:32:16    | 17:32:02
+(1 row)
+
+ Container campus-wallet-backup-backup-worker-1-1  Killing
+ Container campus-wallet-backup-backup-worker-1-1  Killed
+22:32:03 kill sent to worker-1
+--- 22:32:08 waiting
+ status  | worker_id | attempts | lease_until |  db_now  
+---------+-----------+----------+-------------+----------
+ RUNNING | worker-1  |        1 | 17:32:16    | 17:32:09
+(1 row)
+
+--- 22:32:13 waiting
+ status  | worker_id | attempts | lease_until |  db_now  
+---------+-----------+----------+-------------+----------
+ RUNNING | worker-1  |        1 | 17:32:16    | 17:32:14
+(1 row)
+
+--- 22:32:19 waiting
+ status  | worker_id | attempts | lease_until |  db_now  
+---------+-----------+----------+-------------+----------
+ RUNNING | worker-2  |        2 | 17:32:32    | 17:32:20
+(1 row)
+
+--- 22:32:25 waiting
+ status  | worker_id | attempts | lease_until |  db_now  
+---------+-----------+----------+-------------+----------
+ RUNNING | worker-2  |        2 | 17:32:32    | 17:32:26
+(1 row)
+
+--- 22:32:31 waiting
+  status  | worker_id | attempts | lease_until |  db_now  
+----------+-----------+----------+-------------+----------
+ VERIFIED | worker-2  |        2 |             | 17:32:32
+(1 row)
+
+--- 22:32:36 waiting
+  status  | worker_id | attempts | lease_until |  db_now  
+----------+-----------+----------+-------------+----------
+ VERIFIED | worker-2  |        2 |             | 17:32:37
+(1 row)
+
+--- 22:32:42 waiting
+  status  | worker_id | attempts | lease_until |  db_now  
+----------+-----------+----------+-------------+----------
+ VERIFIED | worker-2  |        2 |             | 17:32:43
+(1 row)
+
+--- 22:32:48 waiting
+  status  | worker_id | attempts | lease_until |  db_now  
+----------+-----------+----------+-------------+----------
+ VERIFIED | worker-2  |        2 |             | 17:32:49
+(1 row)
+
+ Container campus-wallet-backup-yb-volumes-1  Starting
+ Container campus-wallet-backup-yb-volumes-1  Started
+ Container campus-wallet-backup-yb-volumes-1  Waiting
+ Container campus-wallet-backup-yb-volumes-1  Exited
+ Container campus-wallet-backup-backup-worker-1-1  Starting
+ Container campus-wallet-backup-backup-worker-1-1  Started
+=== WORKER LOGS
+backup-worker-2-1  | 2026-12-20 17:31:30,952 INFO starting worker=worker-2 run=CWFB-ASSYLZHAN-RUN01
+backup-worker-2-1  | 2026-12-20 17:32:27,859 INFO backup verified file=305ab5e7-e6e5-47fe-b4d9-5282be395265 attempts=2
+backup-worker-1-1  | 2026-12-20 17:31:30,962 INFO starting worker=worker-1 run=CWFB-ASSYLZHAN-RUN01

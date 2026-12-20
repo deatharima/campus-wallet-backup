@@ -1,0 +1,65 @@
+=== pause experiment, file 290cf7be-6030-46ab-b923-f874fe43939b
+--- 22:32:58 job claimed by worker-2
+ status  | worker_id | attempts | lease_until |  db_now  
+---------+-----------+----------+-------------+----------
+ RUNNING | worker-2  |        1 | 17:33:12    | 17:32:59
+(1 row)
+
+ Container campus-wallet-backup-backup-worker-2-1  Paused
+22:32:59 pause sent to worker-2
+--- 22:33:05 waiting
+ status  | worker_id | attempts | lease_until |  db_now  
+---------+-----------+----------+-------------+----------
+ RUNNING | worker-2  |        1 | 17:33:12    | 17:33:06
+(1 row)
+
+--- 22:33:11 waiting
+ status  | worker_id | attempts | lease_until |  db_now  
+---------+-----------+----------+-------------+----------
+ RUNNING | worker-2  |        1 | 17:33:12    | 17:33:12
+(1 row)
+
+--- 22:33:16 waiting
+ status  | worker_id | attempts | lease_until |  db_now  
+---------+-----------+----------+-------------+----------
+ RUNNING | worker-1  |        2 | 17:33:29    | 17:33:17
+(1 row)
+
+--- 22:33:22 waiting
+ status  | worker_id | attempts | lease_until |  db_now  
+---------+-----------+----------+-------------+----------
+ RUNNING | worker-1  |        2 | 17:33:29    | 17:33:24
+(1 row)
+
+ Container campus-wallet-backup-backup-worker-2-1  Unpaused
+22:33:24 worker-2 woke up
+--- 22:33:29 waiting
+  status  | worker_id | attempts | lease_until |  db_now  
+----------+-----------+----------+-------------+----------
+ VERIFIED | worker-1  |        2 |             | 17:33:30
+(1 row)
+
+--- 22:33:35 waiting
+  status  | worker_id | attempts | lease_until |  db_now  
+----------+-----------+----------+-------------+----------
+ VERIFIED | worker-1  |        2 |             | 17:33:36
+(1 row)
+
+--- 22:33:41 waiting
+  status  | worker_id | attempts | lease_until |  db_now  
+----------+-----------+----------+-------------+----------
+ VERIFIED | worker-1  |        2 |             | 17:33:42
+(1 row)
+
+--- 22:33:46 waiting
+  status  | worker_id | attempts | lease_until |  db_now  
+----------+-----------+----------+-------------+----------
+ VERIFIED | worker-1  |        2 |             | 17:33:47
+(1 row)
+
+=== WORKER LOGS
+backup-worker-1-1  | 2026-12-20 17:31:30,962 INFO starting worker=worker-1 run=CWFB-ASSYLZHAN-RUN01
+backup-worker-1-1  | 2026-12-20 17:32:57,152 INFO starting worker=worker-1 run=CWFB-ASSYLZHAN-RUN01
+backup-worker-1-1  | 2026-12-20 17:33:25,641 INFO backup verified file=290cf7be-6030-46ab-b923-f874fe43939b attempts=2
+backup-worker-2-1  | 2026-12-20 17:31:30,952 INFO starting worker=worker-2 run=CWFB-ASSYLZHAN-RUN01
+backup-worker-2-1  | 2026-12-20 17:33:24,435 WARNING completion ignored because another worker owns job=884af2f8-faea-4169-898c-e8efcc25a6df
