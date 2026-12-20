@@ -1,0 +1,9 @@
+Sun Dec 20 22:25:27 +05 2026
+=== SAME KEY AGAIN
+{"transfer_id":"1ece325d-82e0-4a66-b778-36422baf5701","run_id":"CWFB-ASSYLZHAN-RUN01","idempotency_key":"pay-CWFB-ASSYLZHAN-RUN01-001","from_account":"c8f29b39-cfff-40a1-aa0c-0493e6290a63","to_account":"5ff15771-ecb5-4850-80f4-00324fe62e56","amount":"25.00","status":"RECEIPT_READY","receipt":{"file_id":"626ca29b-af3e-4b6a-bb1a-3b366aa14a1c","run_id":"CWFB-ASSYLZHAN-RUN01","owner_name":"wallet-service","original_name":"receipt-1ece325d-82e0-4a66-b778-36422baf5701.json","file_kind":"RECEIPT","transfer_id":"1ece325d-82e0-4a66-b778-36422baf5701","sha256":"ca8c4314cd28cdeb971bd92308451524b6464f687b30d5ec2e00529413f15853","size_bytes":499,"status":"BACKED_UP"}}
+HTTP 200
+=== BALANCES
+Alice-CWFB-ASSYLZHAN-RUN01 975.00
+Bob-CWFB-ASSYLZHAN-RUN01 125.00
+=== LEDGER ENTRIES
+2

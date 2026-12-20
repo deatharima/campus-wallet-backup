@@ -1,0 +1,11 @@
+Sun Dec 20 22:26:22 +05 2026
+=== BACKUP
+{"file":{"file_id":"c8a37219-05d4-4bac-add9-dabeb45ff2a1","run_id":"CWFB-ASSYLZHAN-RUN01","owner_name":"Assylzhan","original_name":"final-check.txt","file_kind":"UPLOAD","transfer_id":null,"sha256":"2f7418856e2fdf3c538a32396c533f16f370086d8d0fc3a872cad917f177a632","size_bytes":71,"status":"BACKED_UP"},"backup_job":{"status":"VERIFIED","worker_id":"worker-1","attempts":1,"last_error":null}}
+=== LOSS
+Deleted original object for the recovery exercise: originals/CWFB-ASSYLZHAN-RUN01/c8a37219-05d4-4bac-add9-dabeb45ff2a1/final-check.txt
+download original: HTTP 500
+=== RESTORE
+{"file_id":"c8a37219-05d4-4bac-add9-dabeb45ff2a1","status":"RESTORED","restored_key":"restored/CWFB-ASSYLZHAN-RUN01/c8a37219-05d4-4bac-add9-dabeb45ff2a1/final-check.txt","sha256":"2f7418856e2fdf3c538a32396c533f16f370086d8d0fc3a872cad917f177a632"}
+2f7418856e2fdf3c538a32396c533f16f370086d8d0fc3a872cad917f177a632  /tmp/final-check.txt
+2f7418856e2fdf3c538a32396c533f16f370086d8d0fc3a872cad917f177a632  /tmp/final-restored.txt
+IDENTICAL

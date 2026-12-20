@@ -1,0 +1,12 @@
+Sun Dec 20 22:25:44 +05 2026
+=== RACE: two transfers of 80 from a balance of 100
+--- A
+{"transfer_id":"e473c79c-49a6-4a7a-86e0-5613b7ad5f4e","run_id":"CWFB-ASSYLZHAN-RUN01","idempotency_key":"race-A-CWFB-ASSYLZHAN-RUN01-222542","from_account":"c51ba2b2-b252-40b0-b3ed-8f4e9ef0ef61","to_account":"23302bc5-e232-49cc-9ad1-21cfdfbbd95b","amount":"80.00","status":"RECEIPT_PENDING","receipt":{"file_id":"93a59c45-5440-432f-859b-3701cd5ae710","run_id":"CWFB-ASSYLZHAN-RUN01","owner_name":"wallet-service","original_name":"receipt-e473c79c-49a6-4a7a-86e0-5613b7ad5f4e.json","file_kind":"RECEIPT","transfer_id":"e473c79c-49a6-4a7a-86e0-5613b7ad5f4e","sha256":null,"size_bytes":null,"status":"PENDING"}}
+HTTP 201
+--- B
+{"detail":"Insufficient balance"}
+HTTP 409
+=== BALANCES
+Poor-222542 20.00
+Receiver1-222542 80.00
+Receiver2-222542 0.00

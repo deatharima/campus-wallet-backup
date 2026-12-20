@@ -1,0 +1,23 @@
+Sun Dec 20 22:25:52 +05 2026
+{"file":{"file_id":"626ca29b-af3e-4b6a-bb1a-3b366aa14a1c","run_id":"CWFB-ASSYLZHAN-RUN01","owner_name":"wallet-service","original_name":"receipt-1ece325d-82e0-4a66-b778-36422baf5701.json","file_kind":"RECEIPT","transfer_id":"1ece325d-82e0-4a66-b778-36422baf5701","sha256":"ca8c4314cd28cdeb971bd92308451524b6464f687b30d5ec2e00529413f15853","size_bytes":499,"status":"BACKED_UP"},"backup_job":{"status":"VERIFIED","worker_id":"worker-2","attempts":1,"last_error":null}}
+ca8c4314cd28cdeb971bd92308451524b6464f687b30d5ec2e00529413f15853  evidence/final/b4-original.json
+ca8c4314cd28cdeb971bd92308451524b6464f687b30d5ec2e00529413f15853  evidence/final/b4-backup.json
+{
+  "amount": "25.00",
+  "from_account": "c8f29b39-cfff-40a1-aa0c-0493e6290a63",
+  "ledger": [
+    {
+      "account_id": "5ff15771-ecb5-4850-80f4-00324fe62e56",
+      "amount": "25.00",
+      "direction": "CREDIT"
+    },
+    {
+      "account_id": "c8f29b39-cfff-40a1-aa0c-0493e6290a63",
+      "amount": "25.00",
+      "direction": "DEBIT"
+    }
+  ],
+  "run_id": "CWFB-ASSYLZHAN-RUN01",
+  "to_account": "5ff15771-ecb5-4850-80f4-00324fe62e56",
+  "transfer_id": "1ece325d-82e0-4a66-b778-36422baf5701"
+}
