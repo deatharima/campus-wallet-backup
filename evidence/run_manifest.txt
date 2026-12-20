@@ -1,31 +1,29 @@
-Student name: Assylzhan
-Student ID: S23068328
-
+Student name / student ID: Assylzhan / S23068328
 RUN_ID: CWFB-ASSYLZHAN-RUN01
-Git repository: NOT SET YET
-Final commit hash: c79bc4f6d9e6b88c766ec4276c6ea8ffc6ef91b8
-Endterm tag: NOT CREATED YET
+Git repository: https://github.com/deatharima/campus-wallet-backup
+Final commit hash: [FILL]
+Endterm tag: endterm (also endterm-pre-defense)
+Final tag: final-release
 
-Host machine: Windows 11
-OS: Windows 11
-Linux environment: Ubuntu WSL2
-
-Docker version: Docker version 29.3.0, build 5927d80
-Docker Compose version: v2.39.4-desktop.1
-Python version: 3.12.3
-
+Host machine: Windows 11, AMD Ryzen 5 3500U with Radeon Vega Mobile Gfx, 5.9 GB RAM
+Linux environment: WSL2 Ubuntu 24.04.4, 3.8 GB RAM, 8 logical CPUs
+Docker / Docker Compose version: 29.3.0 / v2.39.4-desktop.1
+Python (container): 3.12.16
+YugabyteDB: 2026.1.3.2-b1, 3 nodes, replication factor 3
 MinIO endpoint: http://localhost:9000
-S3 bucket: PENDING
+S3 bucket name: campus-wallet-student-files
 
-Test start time: PENDING
-Test end time: PENDING
+Test start time: 2026-12-20 22:11 (UTC+05:00)
+Test end time: 2026-12-20 23:06 (UTC+05:00)
 
-Integration test: PENDING
-Worker-recovery test: PENDING
-DB-node failure test: PENDING
-Load-test result: PENDING
+Integration test result: 9 passed in 17.80 s (first run: 8 passed, 1 failed because of a backup backlog)
+Worker-recovery test result: PASSED, killed worker's job finished by the other worker, attempts=2
+DB-node failure test result: one node down 239/239 success; two nodes down 0 success while down; money check PASSED in both
+Load-test result summary (50 requests each): 1 client 1.17 req/s, 5 clients 2.74 req/s, 10 clients 2.87 req/s, 0 errors
 
-Known limitations:
-- Local deployment on Windows 11 with Ubuntu WSL2 and Docker.
-- All services run on one host.
-- Performance results are pending actual load testing.
+Known limitations: single host, less RAM than recommended, no shared transaction between database and MinIO, backup queue can fall behind
+
+Local deployment record:
+Docker Compose project name: campus-wallet-backup
+Deployment smoke-test results (health, transfer, restore): [FILL after B8]
+Redeploy result (data survived the restart): [FILL after B8]

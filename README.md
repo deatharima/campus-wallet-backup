@@ -1,6 +1,6 @@
 # Campus Wallet, Receipt Backup and Recovery
  
-CSS4004 Distributed and Cloud Computing reference project.
+CSS4004 Distributed and Cloud Computing project by Assylzhan (S23068328), based on the course reference implementation. Changes made to it are listed in section 4 of `report/final-report.md`.
  
 This repository combines two assessments in one system:
  
@@ -26,7 +26,14 @@ A wallet transaction and its pending receipt metadata commit together in Yugabyt
  
 1. Copy `.env.example` to `.env`.
 2. Replace `RUN_ID`, `ADMIN_TOKEN`, `S3_BUCKET`, and the MinIO credential placeholders. Never commit `.env`.
-3. Start MinIO and create the bucket using the commands in the lab tutorial (A1).
+3. Start MinIO and create the bucket:
+ 
+```bash
+set -a; source .env; set +a
+docker compose up -d minio
+aws s3api create-bucket --bucket "$S3_BUCKET" --endpoint-url http://localhost:9000
+```
+ 
 4. Start one database node, the API, and one worker:
  
 ```bash
@@ -47,12 +54,17 @@ Set the multi-host connection string in `.env`:
 DATABASE_URL=postgresql://yugabyte:yugabyte@yb1:5433,yb2:5433,yb3:5433/yugabyte?target_session_attrs=any
 ```
  
-Then start the remaining database nodes and second worker:
+Then start the remaining database nodes one by one, and the API with both workers:
  
 ```bash
-docker compose --profile cluster up -d yb2 yb3
+docker compose --profile cluster up -d yb2
+until docker compose exec yb2 postgres/bin/pg_isready -U yugabyte -h yb2; do sleep 3; done
+docker compose --profile cluster up -d yb3
+until docker compose exec yb3 postgres/bin/pg_isready -U yugabyte -h yb3; do sleep 3; done
 docker compose --profile cluster up -d --build api backup-worker-1 backup-worker-2
 ```
+ 
+The one-shot `yb-volumes` service gives the database volumes to the `yugabyte` user and stops. `Exited (0)` is its normal state.
  
 Check membership through `yb_servers()`. Inspect Raft leadership in the YugabyteDB tablet UI. Leadership is per tablet; there is not one global database leader.
  
@@ -88,6 +100,8 @@ For the short endterm defense, run only:
 docker compose exec api pytest -q tests/test_integration.py::test_upload_backup_loss_and_restore
 ```
  
+The receipt test waits 45 seconds for a backup. Run the suite when the backup queue is empty.
+ 
 The recovery test deletes only the original object in MinIO. Never delete the backup during the loss exercise.
  
 ## Load test
@@ -106,6 +120,20 @@ api python scripts/load_transfers.py
 ```
  
 Run load tests only against your own local deployment. Save raw output for the report.
+ 
+## Failure experiments
+ 
+Both scripts need `SENDER_ID` and `RECEIVER_ID` of funded accounts and the variables from `.env` in the shell.
+ 
+```bash
+# Set WORKER_DELAY_SECONDS=10 in .env and recreate both workers first; set it back to 0 afterwards.
+scripts/worker_crash_demo.sh kill     # a worker crashes during a job
+scripts/worker_crash_demo.sh pause    # a worker freezes and wakes up too late
+python3 scripts/db_failure_demo.py one   # stops yb2 for about a minute
+python3 scripts/db_failure_demo.py two   # stops yb2 and yb3, writes must fail
+```
+ 
+If a database script is interrupted, run `docker compose --profile cluster start yb2 yb3`.
  
 ## Evidence and submission
  
@@ -132,4 +160,4 @@ Persistent Docker volumes are not backups. The three database containers on one 
 - Record software versions and disclose AI assistance.
 - You must understand and be able to modify every part of the submitted code.
  
-The source is syntax-checked reference code. Each student must run their own integration, recovery, failure, and deployment tests and submit actual results.
+All results in `evidence/final/` come from runs on the author's own laptop.
