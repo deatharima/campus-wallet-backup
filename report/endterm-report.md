@@ -2,7 +2,7 @@
 ## Endterm Pre-Defense Report
 
 **Student:** Assylzhan 
-**Student ID:** S23068382 
+**Student ID:** S23068328 
 **Course:** CSS4004 — Distributed Systems
 **RUN_ID:** CWFB-ASSYLZHAN-RUN01  
 **Git repository:** https://github.com/deatharima/campus-wallet-backup
@@ -99,4 +99,4 @@ The successful recovery experiment demonstrates that a deleted original can be r
 
 ### 8. AI Assistance Disclosure
 
-AI assistance was used to help understand the assignment, plan implementation steps and troubleshoot. All commands, tests and results were executed and verified by the student!!!! :ъ
+AI assistance was used to help understand the assignment, plan implementation steps and troubleshoot. All commands, tests and results were executed and verified by the student.

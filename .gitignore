@@ -2,3 +2,8 @@
 __pycache__/
 .pytest_cache/
 *.pyc
+sample.txt
+backup-copy.txt
+restored-copy.txt
+receipt-*.json
+*Zone.Identifier
