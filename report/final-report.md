@@ -163,13 +163,13 @@ The tag `final-release` adds only documents and evidence to the tested commit. A
 
 ## 10. Contribution and AI assistance
 
-This is an individual project. [FILL: 2-4 sentences in your own words about what you did]
+This is an individual project. I prepared the endterm system and then extended the same project for the final. I set up the environment on my laptop, ran the three-node cluster with limited memory, and carried out every experiment: concurrent transfers, worker crashes, database node failures, load tests and a clean redeploy. I collected the logs, found where the system failed, applied and tested the fixes, and recorded the results, including one failed test run.
 
-**AI assistance.** Claude (Anthropic) was used to review the code, write the fixes in section 4, write additional tests and the two experiment scripts, and help write this report. I applied the changes, ran every command and experiment on my own laptop, and checked the results. [CHECK: keep only what is true]
+**AI assistance.** Claude (Anthropic) was used to review the code, write the fixes in section 4, write additional tests and the two experiment scripts, and help write this report. I applied the changes, ran every command and experiment on my own laptop, and checked the results.
 
 ## 11. Conclusion
 
-The wallet kept correct balances in every experiment, including the loss of one and two database nodes. [FILL: 2-3 sentences in your own words: what was difficult and what you learned]
+The wallet kept correct balances in every experiment, including the loss of one and two database nodes. The most difficult part was running three database nodes on a laptop with 5.9 GB of RAM and finding out why two of them kept restarting. I learned to read logs before changing anything: the cause was volume permissions, not memory. I also learned that an error after a failure does not always mean that the operation was not done, which is why idempotency keys are important.
 
 ## References
 
