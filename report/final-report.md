@@ -169,7 +169,13 @@ This is an individual project. I prepared the endterm system and then extended t
 
 ## 11. Conclusion
 
-The wallet kept correct balances in every experiment, including the loss of one and two database nodes. The most difficult part was running three database nodes on a laptop with 5.9 GB of RAM and finding out why two of them kept restarting. I learned to read logs before changing anything: the cause was volume permissions, not memory. I also learned that an error after a failure does not always mean that the operation was not done, which is why idempotency keys are important.
+The wallet kept correct balances in every experiment, including the loss of one and two database nodes. The project shows three things about distributed systems.
+
+- **The majority decides.** With replication factor 3, the system worked without one node. Without two nodes it refused to write instead of reporting a false success.
+- **Retries must be safe.** Two requests returned an error although the transfer was already saved. The idempotency key made it safe to repeat them without a second charge.
+- **A crash should delay work, not lose it.** When a worker stopped, its lease ended and another worker finished the backup.
+
+The main next steps are to run the nodes on separate machines and to let the workers process the queue in parallel.
 
 ## References
 
