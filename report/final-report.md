@@ -165,7 +165,7 @@ The tag `final-release` adds only documents and evidence to the tested commit. A
 
 This is an individual project. [FILL: 2-4 sentences in your own words about what you did]
 
-**AI assistance.** Claude (Anthropic) was used to review the code, write the fixes in section 4, write additional tests and the two experiment scripts, and draft this report. I applied the changes, ran every command and experiment on my own laptop, and checked the results. [CHECK: keep only what is true]
+**AI assistance.** Claude (Anthropic) was used to review the code, write the fixes in section 4, write additional tests and the two experiment scripts, and help write this report. I applied the changes, ran every command and experiment on my own laptop, and checked the results. [CHECK: keep only what is true]
 
 ## 11. Conclusion
 
